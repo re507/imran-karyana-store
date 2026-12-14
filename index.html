@@ -468,7 +468,7 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
     <div class="sec-head reveal">
       <span class="eyebrow">Catalogue</span>
       <h2>Our Products</h2>
-      <p>Choose your items, set the quantity and add them to your order list. Sugar prices are confirmed; all other prices are demo prices for testing, and the store confirms the final total on WhatsApp before your order is finalised.</p>
+      <p>Choose your items, set the quantity and add them to your order list. The store confirms the final total on WhatsApp before your order is finalised.</p>
     </div>
     <div class="toolbar">
       <label class="search">
@@ -480,7 +480,7 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
     <div class="grid" id="productGrid"></div>
     <p class="rate-note">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-      <span>Demo prices are shown so you can test a complete order. Real prices can change from day to day, so the final total is always confirmed with you on WhatsApp before dispatch — nothing is ever confirmed without your approval.</span>
+      <span>Prices can change from day to day, so the final total is always confirmed with you on WhatsApp before dispatch — nothing is ever confirmed without your approval.</span>
     </p>
   </div>
 </section>
@@ -574,7 +574,7 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
         <p class="sub">Confirmation happens on WhatsApp, in four clear steps.</p>
         <div class="confirm-steps">
           <div class="cstep"><span class="n">1</span><div><b>You send your order</b><p>This website prepares your order summary with items, quantities, your name, mobile number, village and payment method. You send it to the store on WhatsApp number <b>0320 9364553</b> in one click — the complete order opens in WhatsApp, ready to send.</p></div></div>
-          <div class="cstep"><span class="n">2</span><div><b>The store confirms everything</b><p>The store replies on WhatsApp confirming that every item is available, the real price of each item (demo prices are shown on this website for testing), the delivery charge for your distance, and the final total.</p></div></div>
+          <div class="cstep"><span class="n">2</span><div><b>The store confirms everything</b><p>The store replies on WhatsApp confirming that every item is available, the price of each item, the delivery charge for your distance, and the final total.</p></div></div>
           <div class="cstep"><span class="n">3</span><div><b>You approve the final total</b><p>Only after you reply and approve is the order confirmed and packed. If any price does not suit you, you can change or cancel the order before dispatch — nothing is sent without your approval.</p></div></div>
           <div class="cstep"><span class="n">4</span><div><b>Delivery and payment</b><p>Your groceries are delivered to your home. You pay by Cash, JazzCash or Easypaisa, exactly as selected in your order.</p></div></div>
         </div>
@@ -584,14 +584,14 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
         <p class="sub">Please provide the following, and each item will be added to this website:</p>
         <ul class="check-list">
           <li><span class="tick">✓</span><span><b>Full product list</b> — every product to be sold, with its brand and pack size (for example, each ghee and cooking oil brand and size).</span></li>
-          <li><span class="tick">✓</span><span><b>Real price for each product</b> — demo prices are currently shown so orders can be tested, and only sugar is confirmed (Rs 140/kg, and Rs 135/kg on the 5 kg pack). Real prices are needed for flour, rice, lentils, ghee, oil, spices, tea and all other items.</span></li>
+          <li><span class="tick">✓</span><span><b>Price for each product</b> — sugar is confirmed (Rs 140/kg, and Rs 135/kg on the 5 kg pack). Set the price of flour, rice, lentils, ghee, oil, spices, tea and all other items from the Admin panel.</span></li>
           <li><span class="tick">✓</span><span><b>Owner notification number</b> — orders already arrive on WhatsApp <b>0320 9364553</b> in one click; tell us if a second owner number should also be notified.</span></li>
           <li><span class="tick">✓</span><span><b>Closing time</b> — opening time (6:00 AM) is known; the closing time is still needed.</span></li>
           <li><span class="tick">✓</span><span><b>Delivery details</b> — the minimum order is Rs 1,000, delivery is free on orders over Rs 2,500, and farther areas are charged Rs 50–70 per km from Makhnanwali.</span></li>
           <li><span class="tick">✓</span><span><b>Payment details</b> — JazzCash and Easypaisa account name and number, if customers will pay in advance.</span></li>
           <li><span class="tick">✓</span><span><b>Store photos or logo</b> — if available, so the website shows the real store.</span></li>
         </ul>
-        <p class="panel-note">WhatsApp ordering to 0320 9364553 is already active. Once the real prices and remaining details are provided, the demo prices will be replaced and the store will be ready for real customers.</p>
+        <p class="panel-note">WhatsApp ordering to 0320 9364553 is already active. Once the prices and remaining details are set, the store will be ready for real customers.</p>
       </div>
     </div>
   </div>
@@ -735,8 +735,8 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------- Product data ----------------
-   Sugar prices are confirmed by the store. All other prices are demo prices for testing
-   and must be replaced with real prices; the final total is confirmed on WhatsApp. */
+   Prices are set by the owner from the Admin panel;
+   the final total is confirmed on WhatsApp before dispatch. */
 var ICONS = {
   sack:'<svg viewBox="0 0 64 64" fill="none"><path d="M22 8c2 4 18 4 20 0l-2 7H24L22 8Z" fill="#c77f08"/><path d="M24 15h16c6 6 9 14 9 24 0 10-6 16-17 16S15 49 15 39c0-10 3-18 9-24Z" fill="COLOR"/><path d="M21 30c7 3 15 3 22 0" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/><path d="M24 15h16" stroke="#8a5a05" stroke-width="3" stroke-linecap="round"/></svg>',
   tin:'<svg viewBox="0 0 64 64" fill="none"><rect x="16" y="12" width="32" height="42" rx="5" fill="COLOR"/><ellipse cx="32" cy="12" rx="16" ry="4.5" fill="#e8e2d2"/><ellipse cx="32" cy="12" rx="10" ry="2.6" fill="#c9c0a8"/><rect x="16" y="26" width="32" height="13" fill="rgba(255,255,255,.85)"/><circle cx="32" cy="32.5" r="4.4" fill="COLOR"/></svg>',
@@ -752,33 +752,33 @@ var PRODUCTS = [
    desc:"Fine white sugar for everyday use. Priced at Rs 140 per kilogram."},
   {id:"sugar-5", name:"Sugar — 5 kg Pack", cat:"Sugar & Flour", unit:"5 kg pack", price:675, icon:"sack", color:"#f2a81d", bg:"linear-gradient(150deg,#fff3d6,#ffd98a)", badge:"Best Value",
    desc:"Special price on 5 kg of sugar — Rs 135 per kilogram. Ideal for a full month of household use."},
-  {id:"flour", name:"Wheat Flour", cat:"Sugar & Flour", unit:"per kg / full sack", price:130, demo:true, icon:"sack", color:"#d9b77c", bg:"linear-gradient(150deg,#fbf0da,#eed9ae)",
-   desc:"Wheat flour available by the kilogram or as a full sack. Demo price per kilogram shown for testing."},
-  {id:"rice", name:"Rice", cat:"Rice & Lentils", unit:"per kg", price:280, demo:true, icon:"sack", color:"#7fb069", bg:"linear-gradient(150deg,#eaf5e2,#cfe8bd)",
+  {id:"flour", name:"Wheat Flour", cat:"Sugar & Flour", unit:"per kg / full sack", price:130, icon:"sack", color:"#d9b77c", bg:"linear-gradient(150deg,#fbf0da,#eed9ae)",
+   desc:"Wheat flour available by the kilogram or as a full sack."},
+  {id:"rice", name:"Rice", cat:"Rice & Lentils", unit:"per kg", price:280, icon:"sack", color:"#7fb069", bg:"linear-gradient(150deg,#eaf5e2,#cfe8bd)",
    desc:"Everyday cooking rice, available by the kilogram."},
-  {id:"lentils", name:"Lentils", cat:"Rice & Lentils", unit:"per kg", price:320, demo:true, icon:"jar", color:"#e07a2f", bg:"linear-gradient(150deg,#fdeeda,#f9d3a8)",
+  {id:"lentils", name:"Lentils", cat:"Rice & Lentils", unit:"per kg", price:320, icon:"jar", color:"#e07a2f", bg:"linear-gradient(150deg,#fdeeda,#f9d3a8)",
    desc:"Chana, masoor, moong and other lentils — add the type you need to your list."},
-  {id:"zaiqa-450", name:"Zaiqa Ghee — 450g", cat:"Ghee & Oil", unit:"450 gram pack", price:260, demo:true, icon:"packet", color:"#12a15f", bg:"linear-gradient(150deg,#e2f5e9,#b7e6cb)",
+  {id:"zaiqa-450", name:"Zaiqa Ghee — 450g", cat:"Ghee & Oil", unit:"450 gram pack", price:260, icon:"packet", color:"#12a15f", bg:"linear-gradient(150deg,#e2f5e9,#b7e6cb)",
    desc:"A small pack of Zaiqa banaspati ghee for everyday cooking."},
-  {id:"zaiqa-900", name:"Zaiqa Ghee — 900g", cat:"Ghee & Oil", unit:"900 gram pack", price:520, demo:true, icon:"packet", color:"#0b5c3f", bg:"linear-gradient(150deg,#dff2e6,#a9dcbc)", badge:"Demo Price",
+  {id:"zaiqa-900", name:"Zaiqa Ghee — 900g", cat:"Ghee & Oil", unit:"900 gram pack", price:520, icon:"packet", color:"#0b5c3f", bg:"linear-gradient(150deg,#dff2e6,#a9dcbc)",
    desc:"The 900 gram Zaiqa ghee pack — a practical size for the whole family."},
-  {id:"zaiqa-1kg", name:"Zaiqa Ghee — 1 kg", cat:"Ghee & Oil", unit:"1 kg pack", price:560, demo:true, icon:"tin", color:"#0e7a4a", bg:"linear-gradient(150deg,#e6f6ec,#bde6cd)",
+  {id:"zaiqa-1kg", name:"Zaiqa Ghee — 1 kg", cat:"Ghee & Oil", unit:"1 kg pack", price:560, icon:"tin", color:"#0e7a4a", bg:"linear-gradient(150deg,#e6f6ec,#bde6cd)",
    desc:"Zaiqa ghee available in a 1 kilogram pack."},
-  {id:"khajoor", name:"Khajoor Ghee", cat:"Ghee & Oil", unit:"1 kg pack", price:540, demo:true, icon:"tin", color:"#b57607", bg:"linear-gradient(150deg,#fdf0d5,#f5d896)",
-   desc:"Khajoor banaspati ghee in a 1 kg pack. Demo price shown for testing."},
-  {id:"oil", name:"Cooking Oil — 1 Litre", cat:"Ghee & Oil", unit:"1 litre bottle", price:580, demo:true, icon:"bottle", color:"#f2a81d", bg:"linear-gradient(150deg,#fff3d6,#ffdf9e)",
-   desc:"A 1 litre bottle of cooking oil. Demo price shown for testing; brand confirmed on WhatsApp."},
-  {id:"spices", name:"Spices", cat:"Spices & Tea", unit:"packet / per 100g", price:150, demo:true, icon:"jar", color:"#d64541", bg:"linear-gradient(150deg,#fde8e4,#f7c6bd)",
+  {id:"khajoor", name:"Khajoor Ghee", cat:"Ghee & Oil", unit:"1 kg pack", price:540, icon:"tin", color:"#b57607", bg:"linear-gradient(150deg,#fdf0d5,#f5d896)",
+   desc:"Khajoor banaspati ghee in a 1 kg pack."},
+  {id:"oil", name:"Cooking Oil — 1 Litre", cat:"Ghee & Oil", unit:"1 litre bottle", price:580, icon:"bottle", color:"#f2a81d", bg:"linear-gradient(150deg,#fff3d6,#ffdf9e)",
+   desc:"A 1 litre bottle of cooking oil. Brand confirmed on WhatsApp."},
+  {id:"spices", name:"Spices", cat:"Spices & Tea", unit:"packet / per 100g", price:150, icon:"jar", color:"#d64541", bg:"linear-gradient(150deg,#fde8e4,#f7c6bd)",
    desc:"Red chilli, turmeric, coriander, garam masala and other spices available."},
-  {id:"tea", name:"Tea Leaves", cat:"Spices & Tea", unit:"packet", price:480, demo:true, icon:"box", color:"#8a5a2b", bg:"linear-gradient(150deg,#f6ecdd,#e6d3ae)",
+  {id:"tea", name:"Tea Leaves", cat:"Spices & Tea", unit:"packet", price:480, icon:"box", color:"#8a5a2b", bg:"linear-gradient(150deg,#f6ecdd,#e6d3ae)",
    desc:"Packets of tea leaves for your morning cup of tea."},
-  {id:"milk", name:"Milk Pack", cat:"Everyday Essentials", unit:"pack", price:280, demo:true, icon:"bottle", color:"#5b8dd9", bg:"linear-gradient(150deg,#e6effc,#c2d8f5)",
-   desc:"Milk packs available. Demo price shown for testing."},
-  {id:"soap", name:"Soap & Cleaning", cat:"Everyday Essentials", unit:"piece / packet", price:120, demo:true, icon:"box", color:"#7a6fd0", bg:"linear-gradient(150deg,#ece9fb,#cfc8f2)",
+  {id:"milk", name:"Milk Pack", cat:"Everyday Essentials", unit:"pack", price:280, icon:"bottle", color:"#5b8dd9", bg:"linear-gradient(150deg,#e6effc,#c2d8f5)",
+   desc:"Milk packs available."},
+  {id:"soap", name:"Soap & Cleaning", cat:"Everyday Essentials", unit:"piece / packet", price:120, icon:"box", color:"#7a6fd0", bg:"linear-gradient(150deg,#ece9fb,#cfc8f2)",
    desc:"Bathing soap, washing powder and household cleaning essentials."},
-  {id:"biscuits", name:"Biscuits & Snacks", cat:"Everyday Essentials", unit:"packet", price:60, demo:true, icon:"packet", color:"#e07a2f", bg:"linear-gradient(150deg,#fdeeda,#f9d3a8)",
+  {id:"biscuits", name:"Biscuits & Snacks", cat:"Everyday Essentials", unit:"packet", price:60, icon:"packet", color:"#e07a2f", bg:"linear-gradient(150deg,#fdeeda,#f9d3a8)",
    desc:"Biscuits, crisps and other snacks for children and guests."},
-  {id:"salt", name:"Salt", cat:"Spices & Tea", unit:"packet", price:60, demo:true, icon:"packet", color:"#9db8a4", bg:"linear-gradient(150deg,#eef5ee,#d3e2d3)",
+  {id:"salt", name:"Salt", cat:"Spices & Tea", unit:"packet", price:60, icon:"packet", color:"#9db8a4", bg:"linear-gradient(150deg,#eef5ee,#d3e2d3)",
    desc:"Table salt available in packets."}
 ];
 var CATS = ["All Products","Sugar & Flour","Ghee & Oil","Rice & Lentils","Spices & Tea","Everyday Essentials"];
@@ -819,7 +819,7 @@ function renderCats(){
   });
 }
 function priceHtml(p){
-  if(p.price !== null) return '<div class="price">' + rs(p.price) + "<small>" + p.unit + (p.demo ? " · demo price" : "") + "</small></div>";
+  if(p.price !== null) return '<div class="price">' + rs(p.price) + "<small>" + p.unit + "</small></div>";
   return '<div class="price confirm">Price to be<br>confirmed<small>' + p.unit + "</small></div>";
 }
 function renderGrid(){
@@ -835,7 +835,7 @@ function renderGrid(){
   $("productGrid").innerHTML = list.map(function(p){
     return '<article class="card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="View details for ' + p.name + '">' +
       '<div class="card-art" style="background:' + p.bg + '">' +
-        ((p.badge || p.demo) ? '<span class="badge">' + (p.badge || "Demo Price") + "</span>" : "") + icon(p.icon, p.color) +
+        (p.badge ? '<span class="badge">' + p.badge + "</span>" : "") + icon(p.icon, p.color) +
       "</div>" +
       '<div class="card-body"><h3>' + p.name + '</h3><p class="card-cat">' + p.cat + " · " + p.unit + "</p>" +
       '<div class="card-foot">' + priceHtml(p) +
@@ -935,7 +935,7 @@ function renderCart(){
   $("grandTotal").textContent = rs(total) + (hasConfirmItems() ? " +" : "");
   $("confirmNote").textContent = hasConfirmItems()
     ? "Items without a listed price will be priced by the store when confirming your order. Delivery charges are added based on distance."
-    : "Demo prices are included above (sugar is confirmed). The store confirms the final total on WhatsApp. Delivery is free on orders over Rs 2,500; below that, charges apply by area (Rs 50–70 per km).";
+    : "The store confirms the final total on WhatsApp before dispatch. Delivery is free on orders over Rs 2,500; below that, charges apply by area (Rs 50–70 per km).";
   var pct = Math.min(100, Math.round(total / MIN_ORDER * 100));
   $("progressBar").style.width = pct + "%";
   $("progressText").innerHTML = total > FREE_ABOVE
@@ -978,7 +978,7 @@ $("checkoutForm").addEventListener("submit", function(e){
     else { confirm = true; lines.push("• " + p.name + " (" + p.unit + ") x " + cart[id] + " — please confirm the price"); }
   });
   lines.push("");
-  lines.push("Items total: " + rs(total) + " (demo prices, except sugar which is confirmed)");
+  lines.push("Items total: " + rs(total));
   if(confirm) lines.push("Please confirm the price of the remaining items.");
   lines.push(total > FREE_ABOVE ? "This order is over Rs 2,500, so delivery should be FREE — please confirm." : "Please confirm the delivery charges for my area (Rs 50–70 per km from Makhnanwali).");
   lines.push("");
@@ -1021,7 +1021,7 @@ function openModal(id){
   $("modalCat").textContent = p.cat + " · " + p.unit;
   $("modalDesc").textContent = p.desc;
   $("modalPrice").innerHTML = p.price !== null
-    ? rs(p.price) + "<small>" + p.unit + (p.demo ? " · demo price" : "") + "</small>"
+    ? rs(p.price) + "<small>" + p.unit + "</small>"
     : '<span class="price confirm" style="font-size:1rem">Price confirmed by the store</span>';
   $("modalQty").textContent = modalQty;
   $("modal").classList.add("open");
@@ -1114,8 +1114,6 @@ $("adminSave").addEventListener("click", function(){
     var inp = $("ap-" + prod.id);
     if(inp && inp.value !== "" && isFinite(+inp.value) && +inp.value >= 0){
       prod.price = Math.round(+inp.value);
-      prod.demo = false;
-      if(prod.badge === "Demo Price") prod.badge = null;
     }
   });
   var m = +$("adminMin").value;
