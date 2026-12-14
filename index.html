@@ -98,26 +98,8 @@ nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop
 .btn-amber{background:var(--amber);color:#2a1a00;box-shadow:0 14px 30px rgba(242,168,29,.35)}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.35)}
 .btn-green{background:var(--green);color:#fff;box-shadow:0 12px 26px rgba(11,92,63,.35)}
-.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
-  padding:9px 15px;border-radius:999px;font-size:.9rem;font-weight:700}
-.chip b{color:var(--amber)}
-.stage{position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
-  background:radial-gradient(120% 120% at 50% 0%,#14684a 0%,#083826 60%,#052a1c 100%);
-  box-shadow:0 34px 70px rgba(0,0,0,.45);height:480px}
-.stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-.stage canvas:active{cursor:grabbing}
-.stage-tag{position:absolute;top:16px;left:16px;background:rgba(4,31,22,.72);border:1px solid rgba(255,255,255,.2);
-  color:#eaf5ec;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px);pointer-events:none}
-.stage-controls{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
-.stage-controls button{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.25);
-  background:rgba(4,31,22,.78);color:#fff;font-size:1.15rem;display:grid;place-items:center;backdrop-filter:blur(6px)}
-.stage-controls button:hover{background:rgba(18,161,95,.85)}
-.stage-hint{position:absolute;left:16px;bottom:16px;color:#bfe3cc;font-size:.85rem;font-weight:700;
-  background:rgba(4,31,22,.6);padding:8px 13px;border-radius:999px;pointer-events:none}
 @media(max-width:900px){
   .hero-grid{grid-template-columns:1fr;padding-top:44px;padding-bottom:56px;gap:34px}
-  .stage{height:380px}
   .hero h1{font-size:clamp(2rem,9.5vw,2.7rem)}
   .hero h1 .hl{white-space:normal}
 }
@@ -146,8 +128,6 @@ nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop
 .card-art::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:80%;border-radius:50%;
   background:rgba(255,255,255,.35)}
 .card-art svg{width:84px;height:84px;position:relative;z-index:1;filter:drop-shadow(0 12px 14px rgba(0,0,0,.22))}
-.badge{position:absolute;top:12px;left:12px;z-index:2;background:var(--amber);color:#2a1a00;font-weight:800;
-  font-size:.75rem;padding:5px 11px;border-radius:999px}
 .card-body{padding:18px}
 .card-body h3{font-size:1.08rem;font-weight:700}
 .card-cat{color:var(--muted);font-size:.85rem;font-weight:700;margin-top:2px}
@@ -748,9 +728,9 @@ var ICONS = {
 function icon(name,color){ return ICONS[name].split("COLOR").join(color); }
 
 var PRODUCTS = [
-  {id:"sugar-1", name:"Sugar", cat:"Sugar & Flour", unit:"1 kg", price:140, icon:"sack", color:"#e8e2d2", bg:"linear-gradient(150deg,#fdf6e0,#f3dfae)", badge:"Confirmed Price",
+  {id:"sugar-1", name:"Sugar", cat:"Sugar & Flour", unit:"1 kg", price:140, icon:"sack", color:"#e8e2d2", bg:"linear-gradient(150deg,#fdf6e0,#f3dfae)",
    desc:"Fine white sugar for everyday use. Priced at Rs 140 per kilogram."},
-  {id:"sugar-5", name:"Sugar — 5 kg Pack", cat:"Sugar & Flour", unit:"5 kg pack", price:675, icon:"sack", color:"#f2a81d", bg:"linear-gradient(150deg,#fff3d6,#ffd98a)", badge:"Best Value",
+  {id:"sugar-5", name:"Sugar — 5 kg Pack", cat:"Sugar & Flour", unit:"5 kg pack", price:675, icon:"sack", color:"#f2a81d", bg:"linear-gradient(150deg,#fff3d6,#ffd98a)",
    desc:"Special price on 5 kg of sugar — Rs 135 per kilogram. Ideal for a full month of household use."},
   {id:"flour", name:"Wheat Flour", cat:"Sugar & Flour", unit:"per kg / full sack", price:130, icon:"sack", color:"#d9b77c", bg:"linear-gradient(150deg,#fbf0da,#eed9ae)",
    desc:"Wheat flour available by the kilogram or as a full sack."},
@@ -834,9 +814,7 @@ function renderGrid(){
   }
   $("productGrid").innerHTML = list.map(function(p){
     return '<article class="card" data-id="' + p.id + '" tabindex="0" role="button" aria-label="View details for ' + p.name + '">' +
-      '<div class="card-art" style="background:' + p.bg + '">' +
-        (p.badge ? '<span class="badge">' + p.badge + "</span>" : "") + icon(p.icon, p.color) +
-      "</div>" +
+      '<div class="card-art" style="background:' + p.bg + '">' + icon(p.icon, p.color) + "</div>" +
       '<div class="card-body"><h3>' + p.name + '</h3><p class="card-cat">' + p.cat + " · " + p.unit + "</p>" +
       '<div class="card-foot">' + priceHtml(p) +
       '<button class="add-btn" data-add="' + p.id + '">+ Add to List</button></div></div></article>';
