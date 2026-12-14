@@ -384,6 +384,10 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
   background:var(--surface);border:1.5px solid var(--line);border-radius:13px;padding:13px;min-height:56px;outline:none;margin-top:8px}
 .admin-pin:focus{border-color:var(--green-bright)}
 .admin-error{display:none;background:#fde8e4;color:#8c1f1a;font-weight:700;border-radius:12px;padding:11px 14px;margin-top:12px}
+.admin-cloud-status{display:none;background:#e2f5e9;color:#0b5c3f;font-weight:700;border:1px solid #b7e6cb;border-radius:12px;padding:11px 14px;margin-top:14px;line-height:1.55}
+.admin-cloud-status.err{background:#fde8e4;color:#8c1f1a;border-color:#f3b8b0}
+.google-btn{width:100%;justify-content:center;margin-top:16px;background:#fff;color:#1d2419;border:1.5px solid var(--line);box-shadow:0 10px 22px rgba(11,61,42,.12)}
+.google-btn .g{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.25rem;color:#4285f4}
 .admin-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .admin-row label{flex:1;font-weight:700;font-size:.95rem}
 .admin-row label small{display:block;color:var(--muted);font-weight:600}
@@ -726,9 +730,18 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
       <p class="admin-error" id="adminPinError" role="alert"></p>
       <button class="btn btn-green" id="adminPinBtn" type="button" style="width:100%;justify-content:center;margin-top:16px">Admin Kholain</button>
     </div>
+    <div id="adminGoogle" style="display:none">
+      <h3>Google Sign In</h3>
+      <p style="text-align:center;color:var(--muted);margin-top:6px">PIN theek hai. Ab owner ke Google account se sign in karein.</p>
+      <p class="admin-note">Sirf <b>haadiali263@gmail.com</b> se sign in hoga. Isi account se Save dabane par tabdeeli <b>sab customers</b> ko nazar ayegi. Koi aur Google account chalega nahi.</p>
+      <p class="admin-error" id="adminGoogleError" role="alert"></p>
+      <button class="btn google-btn" id="adminGoogleBtn" type="button"><span class="g" aria-hidden="true">G</span> Google se Sign In Karein</button>
+      <button class="btn" id="adminGoogleBack" type="button" style="width:100%;justify-content:center;margin-top:10px;background:var(--surface2);color:var(--ink)">Wapas</button>
+    </div>
     <div id="adminPanel" style="display:none">
       <h3>Admin Panel</h3>
-      <p class="admin-note"><b>Browser se hi sab change karein — Muse par wapas aane ki zaroorat nahi.</b> Yahan product ki <b>photo</b>, <b>price</b>, naam aur unit badlein, naya product lagayein, aur har <b>gaon ke kilometre aur delivery price</b> bhi khud set karein. Phir neeche <b>“Save Karein”</b> dabayein — tabdeeli fori is page par nazar ayegi. Sab customers ke liye hamesha ke liye lagane ke liye aakhir mein <b>website ki nayi file download</b> karke GitHub par purani <b>index.html</b> se badal dein (yehi file VS Code mein bhi save kar lein).</p>
+      <p class="admin-note"><b>Browser se hi sab change karein — Muse par wapas aane ki zaroorat nahi.</b> Yahan product ki <b>photo</b>, <b>price</b>, naam aur unit badlein, naya product lagayein, aur har <b>gaon ke kilometre aur delivery price</b> bhi khud set karein. Phir neeche <b>“Save Karein”</b> dabayein — tabdeeli online save ho kar <b>sab customers</b> ko nazar ayegi. File download ya GitHub par kuch badalne ki zaroorat nahi.</p>
+      <p class="admin-note" id="adminSignedIn" style="margin-top:10px"></p>
 
       <h4 class="admin-sec">1) Products — photo aur price</h4>
       <p class="admin-sec-sub">Har product ki photo badalne ke liye “Photo Badlein” dabayein aur mobile se photo chunein. Price Rs mein likhein.</p>
@@ -759,16 +772,18 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
         <input id="adminPerKmMax" type="number" min="0" step="5" inputmode="numeric">
       </div>
 
-      <button class="btn btn-green" id="adminSave" type="button" style="width:100%;justify-content:center;margin-top:22px">Save Karein — Fori Nazar Aye</button>
+      <button class="btn btn-green" id="adminSave" type="button" style="width:100%;justify-content:center;margin-top:22px">Save Karein — Sab Customers Ke Liye</button>
+      <p class="admin-cloud-status" id="adminCloudStatus" role="status"></p>
       <div class="admin-steps">
-        <b>Sab customers ke liye hamesha ke liye lagana hai?</b>
+        <b>Save kaise kaam karta hai?</b>
         <ol>
-          <li>Upar tabdeeli karke pehle <b>Save Karein</b> dabayein aur page par check kar lein.</li>
-          <li>Phir neeche wala button dabakar <b>index.html</b> file download karein — yehi aap ki VS Code wali file hai, isay VS Code mein save kar lein — dukkan ki photo isi file ke andar shamil hai, alag folder ki zaroorat nahi.</li>
-          <li>GitHub par ja kar purani <b>index.html</b> ki jagah ye nayi file upload kar dein. Kuch minute mein sab customers ko nayi photo, price aur gaon ki delivery nazar ayegi.</li>
+          <li>Upar photo, price ya gaon ki delivery badlein.</li>
+          <li><b>Save Karein</b> dabayein — tabdeeli online (Firebase) mein save ho jayegi.</li>
+          <li>Jo customer bhi website kholega, usay nayi photo, price aur delivery nazar ayegi. File download karne ki zaroorat nahi.</li>
         </ol>
       </div>
-      <button class="btn btn-amber" id="adminDownload" type="button" style="width:100%;justify-content:center;margin-top:16px">Website ki Nayi File Download Karein (index.html)</button>
+      <button class="btn btn-amber" id="adminDownload" type="button" style="width:100%;justify-content:center;margin-top:16px">Backup File Download Karein (index.html) — Optional</button>
+      <button class="btn" id="adminSignOut" type="button" style="width:100%;justify-content:center;margin-top:10px;background:var(--surface2);color:var(--ink)">Google Sign Out Karein</button>
       <button class="btn" id="adminLockBtn" type="button" style="width:100%;justify-content:center;margin-top:10px;background:var(--surface2);color:var(--ink)">Admin Band Karein (Lock)</button>
     </div>
   </div>
@@ -776,6 +791,9 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
 
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
 "use strict";
@@ -1145,15 +1163,150 @@ if("IntersectionObserver" in window && !reduced){
   document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
 }
 
-/* ---------------- Admin (owner only, PIN protected) ----------------
+/* ---------------- Admin (owner only: PIN + Google) ----------------
    Browser Admin: the owner changes product photos, prices, villages
-   (km + delivery price) and delivery settings right here, with no need
-   to come back to Muse. Save applies instantly on this page. To make
-   the changes permanent for every customer, the Admin downloads an
-   updated index.html (the same file to keep in VS Code) and uploads it
-   to GitHub in place of the old one — the panel explains this in
-   Roman Urdu. Nothing is sent to a server from this page. */
+   (km + delivery price) and delivery settings right here. The PIN is
+   an extra first step; saving requires Google sign-in as the owner
+   account only. Save writes the whole store data to the Firestore
+   document store/main, which every customer reads on page load (and
+   live, via onSnapshot). If Firebase cannot be reached, the page
+   keeps showing the built-in data below. */
 var adminPin = null, adminUnlocked = false, adminNewSeq = 0;
+var OWNER_EMAIL = "haadiali263@gmail.com";
+var fbReady = false, fbAuth = null, fbDb = null, fbUser = null, fbSaving = false;
+
+function isOwner(user){
+  return !!(user && user.email && user.email.toLowerCase() === OWNER_EMAIL);
+}
+function cloudStatus(msg, isError){
+  var el = $("adminCloudStatus");
+  if(!el) return;
+  el.textContent = msg;
+  el.className = "admin-cloud-status" + (isError ? " err" : "");
+  el.style.display = msg ? "block" : "none";
+}
+function sanitizeStoreData(data){
+  if(!data || typeof data !== "object") return null;
+  if(!Array.isArray(data.products) || !data.products.length) return null;
+  if(!Array.isArray(data.areas) || !data.areas.length) return null;
+  var products = [];
+  data.products.forEach(function(p, i){
+    if(!p || !p.name) return;
+    var price = (p.price === null || p.price === "" || p.price === undefined) ? null : +p.price;
+    if(price !== null && !isFinite(price)) price = null;
+    var out = {
+      id: String(p.id || ("product-" + i)),
+      name: String(p.name),
+      cat: String(p.cat || "Everyday Essentials"),
+      unit: String(p.unit || "piece"),
+      price: price === null ? null : Math.max(0, Math.round(price)),
+      icon: ICONS[p.icon] ? p.icon : "box",
+      color: String(p.color || "#0e7a4a"),
+      bg: String(p.bg || "linear-gradient(150deg,#e2f5e9,#b7e6cb)"),
+      desc: String(p.desc || (String(p.name) + " — Imran Karyana Store se dastiyab hai."))
+    };
+    if(typeof p.img === "string" && p.img.indexOf("data:image/") === 0) out.img = p.img;
+    products.push(out);
+  });
+  var areas = [];
+  data.areas.forEach(function(a){
+    if(!a || !a.name) return;
+    var charge = (a.charge === null || a.charge === "" || a.charge === undefined) ? null : +a.charge;
+    if(charge !== null && !isFinite(charge)) charge = null;
+    areas.push({
+      name: String(a.name),
+      km: (a.km === "" || a.km === null || a.km === undefined || !isFinite(+a.km)) ? "" : Math.max(0, +a.km),
+      charge: charge === null ? null : Math.max(0, Math.round(charge)),
+      note: String(a.note || "")
+    });
+  });
+  if(!products.length || !areas.length) return null;
+  function num(v, fallback){
+    var n = +v;
+    return (isFinite(n) && n >= 0) ? Math.round(n) : fallback;
+  }
+  return {
+    products: products,
+    areas: areas,
+    minOrder: num(data.minOrder, SITE_DATA.minOrder),
+    freeAbove: num(data.freeAbove, SITE_DATA.freeAbove),
+    perKmMin: num(data.perKmMin, SITE_DATA.perKmMin),
+    perKmMax: num(data.perKmMax, SITE_DATA.perKmMax)
+  };
+}
+function applyRemoteStoreData(data){
+  var clean = sanitizeStoreData(data);
+  if(!clean) return false;
+  /* While the owner is editing in the Admin panel, never overwrite
+     their unsaved work with a remote echo. */
+  if($("adminPanel") && $("adminPanel").style.display === "block") return true;
+  SITE_DATA = clean;
+  PRODUCTS = clean.products;
+  AREAS = clean.areas;
+  MIN_ORDER = clean.minOrder;
+  FREE_ABOVE = clean.freeAbove;
+  Object.keys(cart).forEach(function(id){ if(!byId(id)) delete cart[id]; });
+  renderCats(); renderGrid(); renderAreas(); renderCart();
+  return true;
+}
+function initFirebase(){
+  if(typeof firebase === "undefined" || !firebase.initializeApp) return;
+  try{
+    firebase.initializeApp({
+      apiKey: "AIzaSyCDlpE_8Xu8O_auMuIK-zuDsnxaIKN2FZQ",
+      authDomain: "imran-karyana-store.firebaseapp.com",
+      projectId: "imran-karyana-store",
+      storageBucket: "imran-karyana-store.firebasestorage.app",
+      messagingSenderId: "62973221232",
+      appId: "1:62973221232:web:cd9bb44961dae25ce317b5"
+    });
+    fbAuth = firebase.auth();
+    fbDb = firebase.firestore();
+    fbReady = true;
+  }catch(e){
+    fbReady = false;
+    return;
+  }
+  /* Customers: read the saved store data on load, then keep it live.
+     Any failure leaves the built-in data on screen. */
+  try{
+    fbDb.collection("store").doc("main").onSnapshot(function(snap){
+      if(snap.exists) applyRemoteStoreData(snap.data());
+    }, function(){ /* built-in data stays */ });
+  }catch(e){ /* built-in data stays */ }
+  fbAuth.onAuthStateChanged(function(user){
+    fbUser = user;
+    if(user && !isOwner(user)){
+      var msg = "Ye Google account owner ka nahi hai (" + (user.email || "") + "). Sirf " + OWNER_EMAIL + " se sign in karein.";
+      fbAuth.signOut();
+      fbUser = null;
+      if(adminUnlocked && $("adminModal").classList.contains("open")) showGoogleStep(msg);
+      return;
+    }
+    if(isOwner(user) && adminUnlocked && $("adminModal").classList.contains("open") &&
+       $("adminGoogle").style.display === "block"){
+      showAdminPanel();
+    }
+  });
+  if(fbAuth.getRedirectResult) fbAuth.getRedirectResult().catch(function(){});
+}
+function showGoogleStep(errorMsg){
+  $("adminLock").style.display = "none";
+  $("adminPanel").style.display = "none";
+  $("adminGoogle").style.display = "block";
+  var err = $("adminGoogleError");
+  if(errorMsg){ err.textContent = errorMsg; err.style.display = "block"; }
+  else err.style.display = "none";
+}
+function showAdminPanel(){
+  $("adminLock").style.display = "none";
+  $("adminGoogle").style.display = "none";
+  $("adminPanel").style.display = "block";
+  var who = $("adminSignedIn");
+  if(who) who.innerHTML = "Google sign in: <b>" + esc(fbUser ? fbUser.email : "") + "</b> — Save dabane se tabdeeli sab customers ko nazar ayegi.";
+  cloudStatus("", false);
+  adminRenderPanel();
+}
 
 function adminProductRow(p){
   var row = document.createElement("div");
@@ -1195,12 +1348,12 @@ function adminProductRow(p){
     reader.onload = function(){
       var img = new Image();
       img.onload = function(){
-        var max = 720, scale = Math.min(1, max / Math.max(img.width, img.height));
+        var max = 600, scale = Math.min(1, max / Math.max(img.width, img.height));
         var cv = document.createElement("canvas");
         cv.width = Math.max(1, Math.round(img.width * scale));
         cv.height = Math.max(1, Math.round(img.height * scale));
         cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
-        row._img = cv.toDataURL("image/jpeg", 0.82);
+        row._img = cv.toDataURL("image/jpeg", 0.74);
         row.querySelector(".admin-thumb").innerHTML = '<img src="' + row._img + '" alt="">';
         toast("Photo lag gayi — ab Save dabayein");
       };
@@ -1288,6 +1441,12 @@ function adminDownloadFile(){
   var lock = clone.querySelector("#adminLock"), panel = clone.querySelector("#adminPanel");
   if(lock) lock.removeAttribute("style");
   if(panel) panel.setAttribute("style", "display:none");
+  var google = clone.querySelector("#adminGoogle");
+  if(google) google.setAttribute("style", "display:none");
+  var cloud = clone.querySelector("#adminCloudStatus");
+  if(cloud){ cloud.textContent = ""; cloud.removeAttribute("style"); }
+  var signedIn = clone.querySelector("#adminSignedIn");
+  if(signedIn) signedIn.textContent = "";
   var pin = clone.querySelector("#adminPinInput"); if(pin) pin.setAttribute("value", "");
   var toastEl = clone.querySelector("#toast"); if(toastEl){ toastEl.textContent = ""; toastEl.classList.remove("show"); }
   var search = clone.querySelector("#searchInput"); if(search) search.setAttribute("value", "");
@@ -1311,7 +1470,7 @@ function adminDownloadFile(){
     a.download = "index.html";
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-    toast("index.html download ho gayi — GitHub par purani file se badal dein");
+    toast("Backup index.html download ho gayi");
   }
   /* Embed the shop photo so the downloaded file is complete on its own
      in VS Code, with no separate assets folder needed. */
@@ -1333,21 +1492,22 @@ function adminShow(){
   $("adminModal").classList.add("open");
   $("adminPinError").style.display = "none";
   $("adminPinInput").value = "";
-  if(adminUnlocked){
-    $("adminLock").style.display = "none";
-    $("adminPanel").style.display = "block";
-    adminRenderPanel();
+  if(adminUnlocked && isOwner(fbUser)){
+    showAdminPanel();
+  } else if(adminUnlocked){
+    showGoogleStep("");
   } else {
     $("adminPanel").style.display = "none";
+    $("adminGoogle").style.display = "none";
     $("adminLock").style.display = "block";
     if(adminPin === null){
       $("adminPinLabel").textContent = "Pehli dafa apna PIN banayein (4–6 number)";
-      $("adminPinBtn").textContent = "PIN Bana Kar Admin Kholain";
-      $("adminLockNote").innerHTML = "Browser mein Admin kholne ke liye apna PIN banayein aur yaad rakhein — product ki photo, price aur gaon ki delivery yahin se badlegi, Muse par wapas aane ki zaroorat nahi. Ye PIN customers ko kabhi na batayein.";
+      $("adminPinBtn").textContent = "PIN Bana Kar Aage Barhein";
+      $("adminLockNote").innerHTML = "Pehle apna PIN banayein, phir owner ke Google account (<b>haadiali263@gmail.com</b>) se sign in hoga. Product ki photo, price aur gaon ki delivery yahin se badlegi, aur Save se sab customers ko nazar ayegi. Ye PIN customers ko kabhi na batayein.";
     } else {
       $("adminPinLabel").textContent = "Admin PIN likhein";
-      $("adminPinBtn").textContent = "Admin Kholain";
-      $("adminLockNote").textContent = "Apna PIN likhein. Galat PIN par Admin nahi khulega.";
+      $("adminPinBtn").textContent = "Aage Barhein";
+      $("adminLockNote").textContent = "Apna PIN likhein. Galat PIN par Admin nahi khulega. PIN ke baad Google sign in hoga.";
     }
     setTimeout(function(){ $("adminPinInput").focus(); }, 60);
   }
@@ -1364,7 +1524,7 @@ $("adminPinBtn").addEventListener("click", function(){
   if(adminPin === null){
     if(v.length < 4) return fail("PIN kam az kam 4 number ka hona chahiye.");
     adminPin = v; adminUnlocked = true; adminShow();
-    toast("PIN ban gaya — Admin khul gaya");
+    toast(isOwner(fbUser) ? "PIN ban gaya — Admin khul gaya" : "PIN ban gaya — ab Google sign in karein");
   } else if(v === adminPin){
     adminUnlocked = true; adminShow();
   } else {
@@ -1374,6 +1534,49 @@ $("adminPinBtn").addEventListener("click", function(){
 });
 $("adminLockBtn").addEventListener("click", function(){
   adminUnlocked = false; adminHide(); toast("Admin band ho gaya");
+});
+$("adminGoogleBack").addEventListener("click", function(){
+  adminUnlocked = false; adminShow();
+});
+$("adminGoogleBtn").addEventListener("click", function(){
+  var btn = this;
+  if(!fbReady || !fbAuth){
+    showGoogleStep("Firebase load nahi hua. Internet check karke page refresh karein, phir dobara koshish karein.");
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = "Google khul raha hai…";
+  var provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt: "select_account", login_hint: OWNER_EMAIL});
+  fbAuth.signInWithPopup(provider).then(function(result){
+    btn.disabled = false;
+    btn.innerHTML = '<span class="g" aria-hidden="true">G</span> Google se Sign In Karein';
+    if(isOwner(result.user)){
+      fbUser = result.user;
+      showAdminPanel();
+      toast("Sign in ho gaya — Admin khul gaya");
+    } else {
+      fbAuth.signOut();
+      showGoogleStep("Ye Google account owner ka nahi hai. Sirf " + OWNER_EMAIL + " se sign in karein.");
+    }
+  }).catch(function(e){
+    btn.disabled = false;
+    btn.innerHTML = '<span class="g" aria-hidden="true">G</span> Google se Sign In Karein';
+    if(e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")){
+      showGoogleStep("Google ki window nahi khuli. Browser mein popup allow karein, ya website ko seedha Chrome browser mein khol kar dobara koshish karein.");
+    } else if(e && e.code === "auth/popup-closed-by-user"){
+      showGoogleStep("Google sign in band kar diya gaya. Dobara koshish karein aur " + OWNER_EMAIL + " chunein.");
+    } else {
+      showGoogleStep("Sign in nahi hua. Internet check karke dobara koshish karein.");
+    }
+  });
+});
+$("adminSignOut").addEventListener("click", function(){
+  adminUnlocked = false;
+  if(fbAuth) fbAuth.signOut();
+  fbUser = null;
+  adminHide();
+  toast("Google sign out ho gaya");
 });
 $("adminAddProduct").addEventListener("click", function(){
   adminNewSeq++;
@@ -1395,8 +1598,54 @@ document.querySelectorAll(".admin-add-area").forEach(function(btn){
   btn.addEventListener("click", adminAddArea);
 });
 $("adminSave").addEventListener("click", function(){
+  if(fbSaving) return;
   adminApply();
-  toast("Save ho gaya — nayi photo, price aur delivery nazar aa rahi hai");
+  if(!fbReady || !fbDb){
+    cloudStatus("Save sab customers ke liye nahi hua: Firebase load nahi hua. Internet check karke page refresh karein, phir dobara Save dabayein. Tabdeeli abhi sirf is page par nazar aa rahi hai.", true);
+    toast("Firebase load nahi hua — dobara koshish karein");
+    return;
+  }
+  if(!isOwner(fbUser)){
+    showGoogleStep("Save karne ke liye pehle owner ke Google account (" + OWNER_EMAIL + ") se sign in karein.");
+    return;
+  }
+  var payload = {
+    products: SITE_DATA.products,
+    areas: SITE_DATA.areas,
+    minOrder: SITE_DATA.minOrder,
+    freeAbove: SITE_DATA.freeAbove,
+    perKmMin: SITE_DATA.perKmMin,
+    perKmMax: SITE_DATA.perKmMax,
+    updatedBy: fbUser.email
+  };
+  if(JSON.stringify(payload).length > 950000){
+    cloudStatus("Save nahi hua: product photos bohat zyada / bari hain. Kuch photos hatayein ya choti photo lagayein, phir dobara Save dabayein.", true);
+    toast("Photos bohat bari hain — Save nahi hua");
+    return;
+  }
+  payload.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+  var btn = this;
+  fbSaving = true;
+  btn.disabled = true;
+  btn.textContent = "Save ho raha hai…";
+  cloudStatus("Online save ho raha hai, thoda intezaar karein…", false);
+  fbDb.collection("store").doc("main").set(payload).then(function(){
+    fbSaving = false;
+    btn.disabled = false;
+    btn.textContent = "Save Karein — Sab Customers Ke Liye";
+    cloudStatus("✓ Save ho gaya! Ab jo customer bhi website kholega, usay nayi photo, price aur gaon ki delivery nazar ayegi.", false);
+    toast("Save ho gaya — sab customers ko nazar ayega");
+  }).catch(function(e){
+    fbSaving = false;
+    btn.disabled = false;
+    btn.textContent = "Save Karein — Sab Customers Ke Liye";
+    if(e && e.code === "permission-denied"){
+      cloudStatus("Save nahi hua: is Google account ko save ki ijazat nahi. " + OWNER_EMAIL + " se sign in karke dobara koshish karein.", true);
+    } else {
+      cloudStatus("Save nahi hua. Internet check karke dobara Save dabayein. Tabdeeli abhi sirf is page par nazar aa rahi hai.", true);
+    }
+    toast("Save nahi hua — dobara koshish karein");
+  });
 });
 $("adminDownload").addEventListener("click", adminDownloadFile);
 
@@ -1429,6 +1678,7 @@ renderCats();
 renderGrid();
 renderAreas();
 renderCart();
+initFirebase();
 })();
 </script>
 </body>
