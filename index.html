@@ -412,6 +412,14 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
   border-radius:999px;padding:9px 13px;min-height:40px;white-space:nowrap}
 .mini-btn:hover{border-color:var(--green-bright)}
 .mini-btn.danger{color:var(--red)}
+.admin-add-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin-top:12px;
+  border:2px dashed var(--green-bright);background:var(--surface2);color:var(--ink);
+  font-weight:800;font-size:1rem;border-radius:14px;padding:15px 18px;min-height:54px;
+  transition:transform .15s,background .15s}
+.admin-add-btn:hover{transform:translateY(-2px)}
+.admin-add-btn:active{transform:none}
+.admin-village.is-new{background:var(--surface2);border:1.5px dashed var(--green-bright);
+  border-radius:14px;padding:14px;margin-top:10px}
 .admin-village{display:grid;grid-template-columns:1fr 92px 112px auto;gap:8px;align-items:end;padding:11px 0;border-top:1px solid var(--line)}
 .admin-village label{font-size:.78rem;font-weight:800;color:var(--muted);display:block}
 .admin-village input{width:100%;font:inherit;font-weight:700;color:var(--ink);background:var(--surface);
@@ -725,12 +733,13 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
       <h4 class="admin-sec">1) Products — photo aur price</h4>
       <p class="admin-sec-sub">Har product ki photo badalne ke liye “Photo Badlein” dabayein aur mobile se photo chunein. Price Rs mein likhein.</p>
       <div id="adminRows"></div>
-      <button class="mini-btn" id="adminAddProduct" type="button" style="margin-top:12px">+ Naya Product Lagayein</button>
+      <button class="admin-add-btn" id="adminAddProduct" type="button">+ Add New Product — Naya Product Lagayein</button>
 
-      <h4 class="admin-sec">2) Gaon — kilometre aur delivery price</h4>
-      <p class="admin-sec-sub">Har gaon ka faasla (km) aur delivery price likhein. Agar delivery price khaali chhorein to per-km rate lagega.</p>
+      <h4 class="admin-sec">2) Gaon / Location — kilometre aur delivery price</h4>
+      <p class="admin-sec-sub">Har gaon ka faasla (km) aur delivery price likhein. Agar delivery price khaali chhorein to per-km rate lagega. <b>Naya gaon shamil karna hai to “Add New Village” button dabayein</b>, gaon ka naam likhein, phir neeche Save kar dein — naya gaon website ki delivery list aur order form mein nazar aane lagega.</p>
+      <button class="admin-add-btn admin-add-area" id="adminAddAreaTop" type="button" aria-label="Add New Village — gaon ki list se pehle naya gaon lagayein">+ Add New Village — Naya Gaon Lagayein</button>
       <div id="adminAreas"></div>
-      <button class="mini-btn" id="adminAddArea" type="button" style="margin-top:12px">+ Naya Gaon Lagayein</button>
+      <button class="admin-add-btn admin-add-area" id="adminAddArea" type="button" aria-label="Add New Village — gaon ki list ke baad naya gaon lagayein">+ Add New Village — Naya Gaon Lagayein</button>
 
       <h4 class="admin-sec">3) Delivery settings</h4>
       <div class="admin-row">
@@ -1205,7 +1214,7 @@ function adminAreaRow(a){
   var row = document.createElement("div");
   row.className = "admin-village";
   row.innerHTML =
-    '<label>Gaon ka naam<input class="aa-name" type="text" value="' + esc(a.name) + '"></label>' +
+    '<label>Gaon ka naam<input class="aa-name" type="text" value="' + esc(a.name) + '" placeholder="Naye gaon ka naam likhein"></label>' +
     '<label>Kilometre<input class="aa-km" type="number" min="0" step="0.5" inputmode="decimal" value="' + (a.km === "" || a.km === null ? "" : a.km) + '" placeholder="km"></label>' +
     '<label>Delivery price (Rs)<input class="aa-charge" type="number" min="0" step="10" inputmode="numeric" value="' + (a.charge === null || a.charge === "" ? "" : a.charge) + '" placeholder="per km"></label>' +
     '<button class="mini-btn danger aa-delete" type="button">Hatayein</button>';
@@ -1374,11 +1383,16 @@ $("adminAddProduct").addEventListener("click", function(){
   row.querySelector(".ap-name").focus();
   row.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
 });
-$("adminAddArea").addEventListener("click", function(){
+function adminAddArea(){
   var row = adminAreaRow({name:"", km:"", charge:null, note:""});
+  row.classList.add("is-new");
   $("adminAreas").appendChild(row);
-  row.querySelector(".aa-name").focus();
   row.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"center"});
+  row.querySelector(".aa-name").focus();
+  toast("Naye gaon ka naam likhein, phir Save dabayein");
+}
+document.querySelectorAll(".admin-add-area").forEach(function(btn){
+  btn.addEventListener("click", adminAddArea);
 });
 $("adminSave").addEventListener("click", function(){
   adminApply();
