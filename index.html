@@ -349,24 +349,15 @@ nav{background:var(--green);border-bottom:4px solid transparent;
 .btn-brass{background:var(--amber);color:#fff;box-shadow:0 16px 32px rgba(0,0,0,.35)}
 .btn-wa{background:#1faa55;color:#fff;box-shadow:0 16px 32px rgba(0,0,0,.35)}
 .hero-info{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:20px;font-size:.9rem;font-weight:600;color:#fef3c7;transform:translateZ(24px)}
-.hero-float{position:absolute;z-index:2;right:4%;display:flex;flex-direction:column;gap:14px;top:17%;transform-style:preserve-3d}
-.float-chip{background:rgba(7,42,29,.58);border:1px solid rgba(253,230,138,.45);backdrop-filter:blur(8px);
-  color:#fff8e6;font-weight:800;border-radius:16px;padding:13px 18px;box-shadow:0 24px 44px rgba(0,0,0,.4);
-  animation:floaty 5.5s ease-in-out infinite alternate}
-.float-chip b{color:#fde68a}
-.float-chip:nth-child(2){margin-right:52px;animation-delay:-1.8s}
-.float-chip:nth-child(3){margin-right:12px;animation-delay:-3.4s}
-@keyframes floaty{from{transform:translateY(-7px) rotateX(4deg) rotateY(-6deg)}to{transform:translateY(9px) rotateX(-3deg) rotateY(5deg)}}
 @media(min-width:901px){.hero,.hero-inner{min-height:540px}}
 @media(max-width:900px){
-  .hero-float{display:none}
   .hero-copy{text-align:center;margin:0 auto}
   .hero p.lead{margin-left:auto;margin-right:auto}
   .hero-ctas,.hero-info{justify-content:center}
   .hero h1{font-size:34px;line-height:1.08}
 }
 @media (prefers-reduced-motion: reduce){
-  .hero-shop-img,.float-chip{animation:none}
+  .hero-shop-img{animation:none}
   .hero-shop-img{transform:scale(1.05)}
   .hero-copy{transform:none;transition:none}
 }
@@ -449,11 +440,6 @@ footer a{display:inline;padding:0;color:var(--green-bright);font-weight:800}
        alt="Inside Imran Karyana Store — shelves of ghee, oil, spices and sacks of sugar, flour and rice">
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-float" aria-hidden="true">
-    <span class="float-chip">Sugar <b>Rs 140/kg</b></span>
-    <span class="float-chip"><b>FREE</b> delivery over Rs 2,500</span>
-    <span class="float-chip">Order on <b>WhatsApp</b></span>
-  </div>
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <p class="hero-welcome">Welcome to Imran Karyana Store</p>
